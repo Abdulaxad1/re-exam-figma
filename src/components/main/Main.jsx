@@ -2,20 +2,21 @@ import "./Main.css";
 import { useEffect, useMemo, useState } from "react";
 import { RiSearchLine, RiStarFill, RiTimeLine } from "react-icons/ri";
 
-export default function Main({
-  name = "Darius",
-  query = "",
-  onQuery = () => {},
-  categories = [],
-  activeCategory = "",
-  onCategory = () => {},
-}) {
+export default function Main() {
   const [recipes, setRecipes] = useState([]);
   const [loading, setLoading] = useState(false);
+  const [query, setQuery] = useState("");
+  const [activeCategory, setActiveCategory] = useState("");
+
+  const categories = [
+    { id: "", label: "All" },
+    { id: "italian", label: "Italian" },
+    { id: "asian", label: "Asian" },
+    { id: "american", label: "American" },
+  ];
 
   useEffect(() => {
     setLoading(true);
-
     fetch("https://dummyjson.com/recipes")
       .then((res) => res.json())
       .then((data) => {
@@ -29,117 +30,85 @@ export default function Main({
   }, []);
 
   const filtered = useMemo(() => {
-    const cat = String(activeCategory || "")
-      .trim()
-      .toLowerCase();
-    const q = String(query || "")
-      .trim()
-      .toLowerCase();
+    const cat = activeCategory.toLowerCase();
+    const q = query.toLowerCase();
 
     let list = recipes;
 
     if (cat) {
-      list = list.filter((r) => {
-        const n = String(r?.name || "").toLowerCase();
-        const c = String(r?.cuisine || "").toLowerCase();
-        const t = Array.isArray(r?.tags) ? r.tags.join(" ").toLowerCase() : "";
-        return n.includes(cat) || c.includes(cat) || t.includes(cat);
-      });
+      list = list.filter(
+        (r) =>
+          r.name.toLowerCase().includes(cat) ||
+          r.cuisine.toLowerCase().includes(cat),
+      );
     }
 
     if (!q) return list;
 
-    return list.filter((r) => {
-      const n = String(r?.name || "").toLowerCase();
-      const c = String(r?.cuisine || "").toLowerCase();
-      const t = Array.isArray(r?.tags) ? r.tags.join(" ").toLowerCase() : "";
-      return n.includes(q) || c.includes(q) || t.includes(q);
-    });
+    return list.filter(
+      (r) =>
+        r.name.toLowerCase().includes(q) || r.cuisine.toLowerCase().includes(q),
+    );
   }, [recipes, query, activeCategory]);
 
   return (
-    <main className="mn">
-      <div className="mnInner">
-        <div className="mnTop">
-          <h1 className="mnTitle">
-            Good Morning <span className="mnName">{name}</span> 👋
-          </h1>
+    <main className="container">
+      <h1 className="title">
+        Good Morning <span>Abdulaxad</span> 👋
+      </h1>
 
-          <div className="mnSearch">
-            <RiSearchLine className="mnSearchIcon" />
-            <input
-              className="mnSearchInput"
-              value={query}
-              onChange={(e) => onQuery(e.target.value)}
-              placeholder="Search recipes..."
-            />
-          </div>
-        </div>
+      <div className="searchBox">
+        <RiSearchLine />
+        <input
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          placeholder="Search recipes..."
+        />
+      </div>
 
-        <div className="mnCats">
-          {categories.map((c) => {
-            const isActive = activeCategory === c.id;
+      <div className="categories">
+        {categories.map((c) => (
+          <button
+            key={c.id}
+            className={
+              activeCategory === c.id ? "categoryBtn active" : "categoryBtn"
+            }
+            onClick={() => setActiveCategory(c.id)}
+          >
+            {c.label}
+          </button>
+        ))}
+      </div>
+
+      {loading ? (
+        <div className="loading">Yuklanyapti...</div>
+      ) : (
+        <div className="grid">
+          {filtered.map((r) => {
+            const totalTime =
+              (r.prepTimeMinutes || 0) + (r.cookTimeMinutes || 0);
+
             return (
-              <button
-                key={c.id}
-                type="button"
-                className={"mnCat " + (isActive ? "active" : "")}
-                onClick={() => onCategory(c.id)}
-              >
-                <span className="mnCatIcon">{c.icon}</span>
-                <span className="mnCatLabel">{c.label}</span>
-              </button>
+              <div className="card" key={r.id}>
+                <img src={r.image} alt={r.name} />
+                <h3>{r.name}</h3>
+                <div className="meta">
+                  {r.cuisine} • {r.difficulty}
+                </div>
+                <div className="stats">
+                  <span>
+                    <RiStarFill /> {r.rating?.toFixed(1)}
+                  </span>
+                  <span>
+                    <RiTimeLine /> {totalTime} min
+                  </span>
+                </div>
+                <button>View</button>
+              </div>
             );
           })}
         </div>
-
-        <div className="mnRow">
-          <h2 className="mnSub">Recipes</h2>
-          <div className="mnInfo">
-            {loading ? "Loading..." : `${filtered.length} ta`}
-          </div>
-        </div>
-
-        {loading ? (
-          <div className="mnLoading">Yuklanyapti...</div>
-        ) : (
-          <div className="mnGrid">
-            {filtered.map((r) => {
-              const totalTime =
-                (Number(r?.prepTimeMinutes) || 0) +
-                (Number(r?.cookTimeMinutes) || 0);
-
-              return (
-                <div className="mnCard" key={r.id}>
-                  <div className="mnImgWrap">
-                    <img className="mnImg" src={r.image} alt={r.name} />
-                  </div>
-
-                  <div className="mnCardTitle">{r.name}</div>
-
-                  <div className="mnMeta">
-                    <span className="mnBadge">{r.cuisine}</span>
-                    <span className="mnBadge">{r.difficulty}</span>
-                  </div>
-
-                  <div className="mnStats">
-                    <span className="mnStat">
-                      <RiStarFill /> {Number(r.rating || 0).toFixed(1)}
-                    </span>
-                    <span className="mnStat">
-                      <RiTimeLine /> {totalTime} min
-                    </span>
-                  </div>
-
-                  <button type="button" className="mnBtn primary">
-                    View
-                  </button>
-                </div>
-              );
-            })}
-          </div>
-        )}
-      </div>
+      )}
     </main>
   );
 }
