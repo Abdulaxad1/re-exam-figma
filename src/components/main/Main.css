@@ -1,0 +1,203 @@
+.mn {
+  height: 100%;
+  width: 100%;
+  background: #eef2ff;
+  overflow: hidden;
+}
+
+.mnInner {
+  height: 100%;
+  padding: 26px 28px;
+  overflow: auto;
+}
+
+.mnTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.mnTitle {
+  margin: 0;
+  font-size: 34px;
+  font-weight: 900;
+  color: #0b1023;
+  letter-spacing: -0.6px;
+}
+
+.mnName {
+  font-weight: 900;
+}
+
+.mnSearch {
+  width: 340px;
+  height: 46px;
+  background: #ffffff;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 14px;
+  box-shadow: 0 12px 26px rgba(17, 24, 39, 0.08);
+}
+
+.mnSearchIcon {
+  font-size: 18px;
+  color: #9aa3b2;
+}
+
+.mnSearchInput {
+  border: none;
+  outline: none;
+  width: 100%;
+  font-size: 14px;
+  color: #0b1023;
+}
+
+.mnCats {
+  margin-top: 18px;
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  gap: 12px;
+}
+
+.mnCat {
+  height: 74px;
+  background: #ffffff;
+  border: none;
+  border-radius: 16px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 8px;
+  box-shadow: 0 12px 26px rgba(17, 24, 39, 0.06);
+  transition: transform 0.12s ease;
+}
+
+.mnCat:active {
+  transform: scale(0.985);
+}
+
+.mnCatIcon {
+  font-size: 20px;
+}
+
+.mnCatLabel {
+  font-size: 12px;
+  font-weight: 800;
+  color: #0b1023;
+}
+
+.mnCat.active {
+  background: #3b1dbd;
+}
+
+.mnCat.active .mnCatLabel {
+  color: #ffffff;
+}
+
+.mnRow {
+  margin-top: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.mnSub {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 900;
+  color: #0b1023;
+}
+
+.mnViewAll {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-weight: 900;
+  color: #3b1dbd;
+}
+
+.mnGrid {
+  margin-top: 14px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.mnCard {
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 16px 18px 18px;
+  box-shadow: 0 16px 34px rgba(17, 24, 39, 0.1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.mnImgWrap {
+  width: 100%;
+  height: 190px;
+  display: grid;
+  place-items: center;
+}
+
+.mnImg {
+  width: 180px;
+  height: 180px;
+  border-radius: 999px;
+  object-fit: cover;
+  box-shadow: 0 16px 34px rgba(17, 24, 39, 0.14);
+}
+
+.mnCardTitle {
+  margin-top: 10px;
+  font-size: 15px;
+  font-weight: 900;
+  color: #0b1023;
+  text-align: center;
+}
+
+.mnPrices {
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.mnPrice {
+  font-size: 13px;
+  font-weight: 900;
+  color: #ff4d2e;
+}
+
+.mnOld {
+  font-size: 12px;
+  color: #9aa3b2;
+  text-decoration: line-through;
+  font-weight: 800;
+}
+
+.mnBtn {
+  margin-top: 14px;
+  width: 160px;
+  height: 38px;
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 900;
+}
+
+.mnBtn.soft {
+  background: #ff6347;
+  color: #ffffff;
+}
+
+.mnBtn.primary {
+  background: #3b1dbd;
+  color: #ffffff;
+}
