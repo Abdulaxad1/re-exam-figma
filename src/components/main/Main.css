@@ -3,14 +3,16 @@
   width: 100%;
   background: #eef2ff;
   overflow: hidden;
+  border-radius: 18px;
 }
 
 .mnInner {
   height: 100%;
-  padding: 26px 28px;
+  padding: 28px;
   overflow: auto;
 }
 
+/* TOP */
 .mnTop {
   display: flex;
   align-items: center;
@@ -30,15 +32,16 @@
   font-weight: 900;
 }
 
+/* SEARCH */
 .mnSearch {
-  width: 340px;
-  height: 46px;
+  width: 360px;
+  height: 48px;
   background: #ffffff;
   border-radius: 999px;
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 0 14px;
+  padding: 0 16px;
   box-shadow: 0 12px 26px rgba(17, 24, 39, 0.08);
 }
 
@@ -53,20 +56,22 @@
   width: 100%;
   font-size: 14px;
   color: #0b1023;
+  background: transparent;
 }
 
+/* CATEGORIES */
 .mnCats {
-  margin-top: 18px;
+  margin-top: 22px;
   display: grid;
   grid-template-columns: repeat(9, 1fr);
   gap: 12px;
 }
 
 .mnCat {
-  height: 74px;
+  height: 76px;
   background: #ffffff;
   border: none;
-  border-radius: 16px;
+  border-radius: 18px;
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -78,7 +83,7 @@
 }
 
 .mnCat:active {
-  transform: scale(0.985);
+  transform: scale(0.97);
 }
 
 .mnCatIcon {
@@ -87,7 +92,7 @@
 
 .mnCatLabel {
   font-size: 12px;
-  font-weight: 800;
+  font-weight: 900;
   color: #0b1023;
 }
 
@@ -99,8 +104,9 @@
   color: #ffffff;
 }
 
+/* ROW */
 .mnRow {
-  margin-top: 22px;
+  margin-top: 26px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -113,83 +119,125 @@
   color: #0b1023;
 }
 
-.mnViewAll {
-  border: none;
-  background: transparent;
-  cursor: pointer;
+.mnInfo {
+  font-weight: 900;
+  color: #8a93a6;
+}
+
+/* LOADING */
+.mnLoading {
+  margin-top: 20px;
   font-weight: 900;
   color: #3b1dbd;
 }
 
+/* GRID */
 .mnGrid {
-  margin-top: 14px;
+  margin-top: 18px;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 22px;
 }
 
+/* CARD */
 .mnCard {
   background: #ffffff;
-  border-radius: 18px;
-  padding: 16px 18px 18px;
-  box-shadow: 0 16px 34px rgba(17, 24, 39, 0.1);
+  border-radius: 20px;
+  padding: 18px;
+  box-shadow: 0 18px 40px rgba(17, 24, 39, 0.1);
   display: flex;
   flex-direction: column;
   align-items: center;
+  transition: transform 0.15s ease;
 }
 
+.mnCard:hover {
+  transform: translateY(-4px);
+}
+
+/* IMAGE */
 .mnImgWrap {
   width: 100%;
-  height: 190px;
+  height: 200px;
   display: grid;
   place-items: center;
 }
 
 .mnImg {
-  width: 180px;
-  height: 180px;
-  border-radius: 999px;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
-  box-shadow: 0 16px 34px rgba(17, 24, 39, 0.14);
+  border-radius: 18px;
 }
 
+/* TITLE */
 .mnCardTitle {
-  margin-top: 10px;
-  font-size: 15px;
+  margin-top: 14px;
+  font-size: 16px;
   font-weight: 900;
   color: #0b1023;
   text-align: center;
 }
 
-.mnPrices {
-  margin-top: 10px;
+/* META BADGES */
+.mnMeta {
+  margin-top: 12px;
   display: flex;
-  align-items: center;
-  gap: 10px;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
 }
 
-.mnPrice {
-  font-size: 13px;
+.mnBadge {
+  background: #f2f4ff;
+  color: #3b1dbd;
   font-weight: 900;
+  font-size: 12px;
+  padding: 6px 12px;
+  border-radius: 999px;
+}
+
+/* STATS */
+.mnStats {
+  margin-top: 12px;
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  justify-content: center;
+}
+
+.mnStat {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 900;
+  font-size: 13px;
+  color: #0b1023;
+}
+
+.mnStat svg {
+  font-size: 16px;
   color: #ff4d2e;
 }
 
-.mnOld {
-  font-size: 12px;
-  color: #9aa3b2;
-  text-decoration: line-through;
-  font-weight: 800;
-}
-
+/* BUTTON */
 .mnBtn {
-  margin-top: 14px;
+  margin-top: 16px;
   width: 160px;
-  height: 38px;
+  height: 40px;
   border: none;
   border-radius: 999px;
   cursor: pointer;
   font-size: 13px;
   font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mnBtn.primary {
+  background: #3b1dbd;
+  color: #ffffff;
 }
 
 .mnBtn.soft {
@@ -197,7 +245,29 @@
   color: #ffffff;
 }
 
-.mnBtn.primary {
-  background: #3b1dbd;
-  color: #ffffff;
+/* RESPONSIVE */
+@media (max-width: 1200px) {
+  .mnGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  .mnTop {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .mnSearch {
+    width: 100%;
+  }
+
+  .mnGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .mnCats {
+    grid-template-columns: repeat(3, 1fr);
+  }
 }
